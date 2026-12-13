@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YORINEX – Calls &amp; Meetings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOBBY ============ -->
+<main id="lobby" class="screen">
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section class="lobby-card">
+    <h1 class="logo">YORINEX</h1>
+    <p class="tag">Audio and video meetings for up to four people. No sign-up.</p>
+
+    <label class="field">Your name
+      <input id="nameInput" type="text" maxlength="30" placeholder="e.g. Aarav" autocomplete="nickname">
+    </label>
+
+    <div class="seg" role="radiogroup" aria-label="Call type">
+      <button class="on" data-mode="video" role="radio" aria-checked="true">Video call</button>
+      <button data-mode="audio" role="radio" aria-checked="false">Audio only</button>
+    </div>
+
+    <button id="startBtn" class="btn primary">Start instant meeting</button>
+
+    <div class="or"><span>or join one</span></div>
+    <div class="join-row">
+      <input id="roomInput" type="text" placeholder="Room ID" aria-label="Room ID" autocomplete="off">
+      <button id="joinBtn" class="btn">Join</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MEETING ROOM ============ -->
+<main id="room" class="screen hidden">
+  <header class="topbar">
+    <div class="room-id"><b id="roomLabel"></b>
+      <button id="copyBtn" class="chip" title="Copy invite link">Copy link</button>
+    </div>
+    <div class="top-right">
+      <span id="timer" class="chip plain">00:00</span>
+      <span id="net" class="chip plain net good"><i></i><span>Good</span></span>
+    </div>
+  </header>
+
+  <section id="grid" class="grid" data-count="1"></section>
+
+  <aside id="panel" class="panel hidden" aria-label="Participants and room info">
+    <h2>Room info</h2>
+    <p class="muted">Invite link</p>
+    <div class="invite"><input id="inviteInput" readonly><button id="copyInvite" class="btn small">Copy</button></div>
+    <h2>Participants <span id="pCount"></span></h2>
+    <ul id="plist"></ul>
+  </aside>
+
+  <nav class="controls" aria-label="Call controls">
+    <button id="micBtn" class="ctl" aria-label="Mute microphone" title="Mic">
+      <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/><path class="slash" d="M4 4l16 16"/></svg>
+    </button>
+    <button id="camBtn" class="ctl" aria-label="Turn camera on" title="Camera">
+      <svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/><path class="slash" d="M4 4l16 16"/></svg>
+    </button>
+    <button id="shareBtn" class="ctl" aria-label="Share screen" title="Share screen">
+      <svg viewBox="0 0 24 24"><path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>
+    </button>
+    <button id="infoBtn" class="ctl" aria-label="Participants and room info" title="Participants">
+      <svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.200 10.300 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.200.8 2 1.900 2 3.400V19h6v-2.500c0-2.300-4.700-3.500-7-3.500z"/></svg>
+    </button>
+    <button id="leaveBtn" class="ctl end" aria-label="Leave call" title="Leave">
+      <svg viewBox="0 0 24 24"><path d="M12 9c-1.600 0-3.200.3-4.600.8v3.100c0 .4-.2.700-.6.900-.9.400-1.700 1-2.400 1.600-.3.300-.8.300-1.100 0L.3 13.700a1 1 0 0 1 0-1.400C3.100 9.700 7.300 8 12 8s8.900 1.700 11.700 4.300a1 1 0 0 1 0 1.400l-2.400 2.400c-.3.300-.8.300-1.100 0-.7-.6-1.500-1.200-2.400-1.600-.4-.2-.6-.5-.6-.9V9.800C15.200 9.300 13.600 9 12 9z"/></svg>
+    </button>
+  </nav>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
