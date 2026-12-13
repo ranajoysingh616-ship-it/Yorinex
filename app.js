@@ -4,7 +4,9 @@
    ===================================================================== */
 
 /* ---------- CONFIG: change this ONE line after deploying the backend ---------- */
-const SIGNALING_URL = "ws://localhost:8000/ws";   // e.g. "wss://yorinex-signal.onrender.com/ws"
+
+
+const SIGNALING_URL = "wss://yorinex.onrender.com/ws";
 
 const ICE_SERVERS = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
 const AUDIO_CONSTRAINTS = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
